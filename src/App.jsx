@@ -4,33 +4,61 @@ import DarkModeToggle from './components/DarkModeToggle'
 import Cart from './components/Cart'
 
 const App = () => {
-  // TODO: Implement state for dark mode toggle
+  // 1. State for dark mode toggle (boolean)
+  const [darkMode, setDarkMode] = useState(false)
 
-  // TODO: Implement state for cart management
+  // 2. State for cart management (array of product objects)
+  const [cartItems, setCartItems] = useState([])
 
-  // TODO: Implement state for category filtering
+  // 3. State for category filtering (defaults to "all")
+  const [selectedCategory, setSelectedCategory] = useState('all')
+
+  // Handler to add a product to the cart array
+  const handleAddToCart = (product) => {
+    setCartItems((prevItems) => [...prevItems, product])
+  }
+
+  // Optional: Apply a class or style block dynamically if you attempt the CSS challenge
+  const appStyle = {
+    backgroundColor: darkMode ? '#121212' : '#ffffff',
+    color: darkMode ? '#ffffff' : '#000000',
+    minHeight: '100vh',
+    padding: '20px'
+  }
 
   return (
-    <div>
+    <div style={appStyle}>
       <h1>🛒 Shopping App</h1>
       <p>
         Welcome! Your task is to implement filtering, cart management, and dark
         mode.
       </p>
 
-      {/* TODO: Render DarkModeToggle and implement dark mode functionality */}
+      {/* Render DarkModeToggle with hooks */}
+      <DarkModeToggle darkMode={darkMode} setDarkMode={setDarkMode} />
 
-      {/* TODO: Implement category filter dropdown */}
-      <label>Filter by Category: </label>
-      <select>
-        <option value="all">All</option>
-        <option value="Fruits">Fruits</option>
-        <option value="Dairy">Dairy</option>
-      </select>
+      {/* Category filter dropdown managed by state */}
+      <div style={{ margin: '20px 0' }}>
+        <label htmlFor="category-select">Filter by Category: </label>
+        <select
+          id="category-select"
+          value={selectedCategory}
+          onChange={(e) => setSelectedCategory(e.target.value)}
+        >
+          <option value="all">All</option>
+          <option value="Fruits">Fruits</option>
+          <option value="Dairy">Dairy</option>
+        </select>
+      </div>
 
-      <ProductList />
+      {/* Pass the category state and add-to-cart handler down */}
+      <ProductList 
+        selectedCategory={selectedCategory} 
+        onAddToCart={handleAddToCart} 
+      />
 
-      {/* TODO: Implement and render Cart component */}
+      {/* Render Cart and pass down the array of added items */}
+      <Cart cartItems={cartItems} />
     </div>
   )
 }
